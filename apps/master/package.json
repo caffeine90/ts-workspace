@@ -1,0 +1,31 @@
+{
+  "name": "@ts-workspace/master",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --experimental-strip-types --experimental-specifier-resolution=node --watch src/index.ts",
+    "start": "node --experimental-strip-types --experimental-specifier-resolution=node src/index.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.30.10",
+    "express": "^4.19.2",
+    "pg": "^8.11.5",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.12.7",
+    "@types/pg": "^8.11.6",
+    "drizzle-kit": "^0.21.1",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=26.0.0"
+  }
+}

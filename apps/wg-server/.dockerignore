@@ -1,0 +1,10 @@
+node_modules
+.pnpm
+dist
+build
+*.log
+.dockerignore
+Dockerfile
+docker-compose.yml
+*.md
+src/*.ts

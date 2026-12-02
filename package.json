@@ -1,0 +1,19 @@
+{
+    "name": "ts-workspace",
+    "version": "0.0.0",
+    "private": true,
+    "scripts": {
+        "build": "pnpm --filter='*' run build",
+        "test": "pnpm --filter='*' run test",
+        "lint": "pnpm --filter='*' run lint",
+        "format": "prettier --write ."
+    },
+    "devDependencies": {
+        "prettier": "^3.2.5",
+        "typescript": "^5.4.5"
+    },
+    "engines": {
+        "pnpm": ">=12.25.1"
+    },
+    "packageManager": "pnpm@12.25.1"
+}

@@ -1,0 +1,40 @@
+# WireGuard Server Setup Configuration
+# Copy to config.yaml and fill in your values
+
+server:
+  host: "your-server-ip"
+  user: "root"
+  port: 22
+  privateKeyPath: "~/.ssh/id_ed25519"  # Optional: path to SSH private key
+  passphrase: ""                       # Optional: SSH key passphrase
+  sudo: true
+
+wireguard:
+  interface:
+    privateKey: ""  # Leave empty to auto-generate
+    address: "10.0.0.1/24"
+    listenPort: 51820
+    mtu: 1420
+    dns: "1.1.1.1"
+    table: "auto"
+    postUp:
+      - "iptables -A FORWARD -i wg0 -j ACCEPT"
+      - "iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE"
+    postDown:
+      - "iptables -D FORWARD -i wg0 -j ACCEPT"
+      - "iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE"
+
+  peers:
+    - publicKey: "CLIENT_PUBLIC_KEY_HERE"
+      allowedIPs: "10.0.0.2/32"
+      endpoint: ""  # Optional: client endpoint if known
+      persistentKeepalive: 25
+      # presharedKey: ""  # Optional
+
+options:
+  installWireGuard: true
+  enableIPForward: true
+  configureFirewall: true
+  firewallInterface: "eth0"
+  startService: true
+  enableOnBoot: true

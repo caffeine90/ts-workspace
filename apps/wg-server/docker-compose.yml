@@ -1,0 +1,27 @@
+services:
+  wg-server:
+    build:
+      context: ..
+      dockerfile: apps/wg-server/Dockerfile
+    container_name: wg-server
+    # WireGuard needs to configure the host's network interfaces and kernel
+    # routing, so the container must be privileged and share the host network.
+    privileged: true
+    network_mode: host
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    # Restart only on failure so a failed setup doesn't loop forever.
+    restart: on-failure
+    # Example: adjust --address, --port, and the peer keys for your server.
+    # Remove the `command` override to run `setup --help` instead.
+    command:
+      - setup
+      - --address=10.0.0.1/24
+      - --port=51820
+      - --mtu=1420
+      - --dns=1.1.1.1
+      - --peer-public-key=REPLACE_WITH_PEER_PUBLIC_KEY
+      - --peer-allowed-ips=10.0.0.2/32
+    # Uncomment to persist the generated config across container runs:
+    # volumes:
+    #   - /etc/wireguard:/etc/wireguard
